@@ -1,0 +1,21 @@
+cask "float" do
+  version "1.0.0"
+  sha256 "31010945ccccad14a65a5c51774dfcb9aa1cee4e8e60032126943d0d6f12e456"
+
+  url "https://github.com/artisticmedic/float/releases/download/v#{version}/Float-#{version}-arm64.dmg"
+  name "Float"
+  desc "Menu bar grid switcher for Google Chrome windows"
+  homepage "https://timgailey.com/apps/float/"
+
+  depends_on arch: :arm64
+  # `:tahoe` means macOS 26 or later; Homebrew deprecates the ">= :tahoe" string form.
+  depends_on macos: :tahoe
+
+  app "Float.app"
+
+  # Float writes thumbnails to its Caches folder and settings to its preferences, nowhere else.
+  zap trash: [
+    "~/Library/Caches/com.timgailey.float",
+    "~/Library/Preferences/com.timgailey.float.plist",
+  ]
+end
